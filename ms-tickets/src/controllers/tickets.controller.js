@@ -21,25 +21,25 @@ async function listar(req, res) {
       throw new HttpError(400, 'ids debe ser una lista de enteros separados por comas');
     }
   }
-  const tickets = await service.listar(filtros, req.headers.authorization);
+  const tickets = await service.listar(filtros);
   res.status(200).json(tickets);
 }
 
 // GET /tickets/:id
 async function obtener(req, res) {
-  const ticket = await service.obtenerCompuesto(leerId(req), req.headers.authorization);
+  const ticket = await service.obtener(leerId(req));
   res.status(200).json(ticket);
 }
 
 // POST /tickets
 async function crear(req, res) {
-  const nuevo = await service.crear(req.body, req.headers.authorization);
+  const nuevo = await service.crear(req.body);
   res.status(201).location(`${req.baseUrl}/${nuevo.id}`).json(nuevo);
 }
 
 // PUT /tickets/:id
 async function actualizar(req, res) {
-  const ticket = await service.actualizar(leerId(req), req.body, req.headers.authorization);
+  const ticket = await service.actualizar(leerId(req), req.body);
   res.status(200).json(ticket);
 }
 

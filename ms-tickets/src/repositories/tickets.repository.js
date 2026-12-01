@@ -34,15 +34,15 @@ async function findByNumero(numero) {
 
 async function create(ticket) {
   const [resultado] = await pool.query(
-    'INSERT INTO tickets (numero, asunto, prioridad, estado, fecha, equipo_id) VALUES (?, ?, ?, ?, ?, ?)',
-    [ticket.numero, ticket.asunto, ticket.prioridad, ticket.estado, ticket.fecha, ticket.equipo_id]);
-  return findById(resultado.insertId);
+    'INSERT INTO tickets (numero, asunto, prioridad, estado, fecha) VALUES (?, ?, ?, ?, ?)',
+    [ticket.numero, ticket.asunto, ticket.prioridad, ticket.estado, ticket.fecha]);
+  return findById(resultado.insertId);     // MySQL devuelve el id generado
 }
 
 async function update(id, ticket) {
   const [resultado] = await pool.query(
-    'UPDATE tickets SET numero = ?, asunto = ?, prioridad = ?, estado = ?, fecha = ?, equipo_id = ? WHERE id = ?',
-    [ticket.numero, ticket.asunto, ticket.prioridad, ticket.estado, ticket.fecha, ticket.equipo_id, id]);
+    'UPDATE tickets SET numero = ?, asunto = ?, prioridad = ?, estado = ?, fecha = ? WHERE id = ?',
+    [ticket.numero, ticket.asunto, ticket.prioridad, ticket.estado, ticket.fecha, id]);
   return resultado.affectedRows > 0 ? findById(id) : null;
 }
 
